@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hernán Hamui — Productor Musical e Ingeniero de Grabación, Mezcla y Mastering. Buenos Aires, Argentina.">
+  <meta name="author" content="Hernán Hamui">
+  <meta property="og:title" content="Hernán Hamui — Productor Musical">
+  <meta property="og:description" content="Productor Musical e Ingeniero de Grabación, Mezcla y Mastering. Buenos Aires, Argentina.">
+  <meta property="og:type" content="website">
+  <title>Hernán Hamui — Productor Musical</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#05050a;--bg2:#09090f;--accent:#1246ff;--accent-glow:rgba(18,70,255,.28);--white:#efefef;--muted:#5a5c78;--border:rgba(18,70,255,.15)}
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--white);font-family:'Syne',sans-serif;overflow-x:hidden;line-height:1.6}
+    img{display:block;max-width:100%}
+    body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.028}
+
+    /* REVEAL */
+    .reveal,.reveal-left,.reveal-right{opacity:0;transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1)}
+    .reveal{transform:translateY(32px)}.reveal-left{transform:translateX(-40px)}.reveal-right{transform:translateX(40px)}
+    .reveal.in,.reveal-left.in,.reveal-right.in{opacity:1;transform:none}
+    .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:20px 56px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);background:rgba(5,5,10,.85);border-bottom:1px solid var(--border);transition:padding .35s}
+    nav.small{padding:13px 56px}
+    .nav-logo{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:4px;color:var(--white);text-decoration:none}
+    .nav-logo em{color:var(--accent);font-style:normal}
+    .nav-links{display:flex;gap:36px;list-style:none}
+    .nav-links a{color:var(--muted);text-decoration:none;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;transition:color .3s}
+    .nav-links a:hover{color:var(--accent)}
+    .nav-cta{border:1px solid var(--accent)!important;color:var(--accent)!important;padding:8px 22px;transition:background .3s,color .3s!important}
+    .nav-cta:hover{background:var(--accent)!important;color:#fff!important}
+
+    /* BUTTONS */
+    .btn-primary{background:var(--accent);color:#fff;border:none;cursor:pointer;padding:14px 40px;display:inline-block;text-decoration:none;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);transition:background .3s,transform .3s,box-shadow .3s}
+    .btn-primary:hover{background:#2d5fff;transform:translateY(-2px);box-shadow:0 8px 32px var(--accent-glow)}
+    .btn-ghost{background:transparent;color:var(--white);cursor:pointer;padding:14px 40px;display:inline-block;text-decoration:none;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;border:1px solid rgba(239,239,239,.22);transition:border-color .3s,color .3s}
+    .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+    .btn-sm{padding:10px 22px!important;font-size:11px!important}
+
+    /* LABELS */
+    .stag{font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+    .stag::before{content:'';width:28px;height:1px;background:var(--accent);flex-shrink:0}
+    .stag.ctr{justify-content:center}.stag.ctr::before{display:none}.stag.ctr::after{content:'';width:28px;height:1px;background:var(--accent)}
+    h2.stitle{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,6vw,80px);line-height:1;letter-spacing:1px;color:var(--white)}
+    .sec-line{position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--accent),transparent)}
+
+    /* HERO */
+    #hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:130px 80px 160px}
+    .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 70% 40%,rgba(18,70,255,.06) 0%,transparent 70%),linear-gradient(160deg,#07071e 0%,#05050a 60%)}
+    .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(18,70,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(18,70,255,.04) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 65% 80% at 28% 50%,black 5%,transparent 80%)}
+    .hero-portrait{position:absolute;right:0;top:0;bottom:0;width:42%;z-index:1}
+    .hero-portrait img{width:100%;height:100%;object-fit:cover;object-position:top center}
+    .hero-portrait-overlay{position:absolute;inset:0;background:linear-gradient(to right,var(--bg) 0%,rgba(5,5,10,.7) 32%,transparent 62%),linear-gradient(to bottom,rgba(5,5,10,.5) 0%,transparent 14%,transparent 82%,var(--bg) 100%)}
+    .hero-content{position:relative;z-index:3;max-width:720px}
+    .hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--accent);margin-bottom:28px;display:flex;align-items:center;gap:14px;animation:hFade 1s ease .1s both}
+    .hero-eyebrow::before{content:'';width:48px;height:1px;background:var(--accent)}
+    h1.hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(80px,12vw,170px);line-height:.88;letter-spacing:2px;animation:hFade 1s ease .2s both}
+    .name-outline{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(18,70,255,.65)}
+    .hero-sub{margin-top:36px;font-size:15px;font-weight:500;color:var(--muted);max-width:460px;line-height:1.9;animation:hFade 1s ease .3s both}
+    .hero-sub strong{color:rgba(239,239,239,.85);font-weight:600}
+    .hero-ctas{margin-top:48px;display:flex;gap:16px;flex-wrap:wrap;position:relative;z-index:3;animation:hFade 1s ease .4s both}
+    .hero-wave{position:absolute;bottom:44px;left:80px;z-index:1;display:flex;align-items:flex-end;gap:4px;opacity:.18;pointer-events:none}
+    .wb{width:3px;background:var(--accent);border-radius:2px;animation:wv 1.4s ease-in-out infinite alternate}
+    .wb:nth-child(2n){animation-delay:.25s}.wb:nth-child(3n){animation-delay:.5s}
+    @keyframes wv{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+    @keyframes hFade{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+    /* ABOUT — no frame, full blurred bg with text overlay */
+    #about{padding:130px 80px;position:relative;overflow:hidden}
+    .about-photo-bg{position:absolute;inset:0;background-image:url('studio-console-1.jpeg');background-size:cover;background-position:center;filter:blur(3px) saturate(.35);transform:scale(1.06)}
+    .about-photo-bg::after{content:'';position:absolute;inset:0;background:rgba(5,5,10,.82)}
+    .about-content{position:relative;z-index:2;max-width:900px}
+    .about-bio{font-size:16px;line-height:2;color:var(--muted);margin:28px 0 40px}
+    .about-bio strong{color:var(--white);font-weight:600}
+    .stats-row{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 64px;border-top:1px solid var(--border);margin-bottom:40px}
+    .stat{padding:24px 0 0}
+    .stat-n{font-family:'Bebas Neue',sans-serif;font-size:64px;color:var(--accent);line-height:1}
+    .stat-l{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+    .skills-wrap{display:flex;flex-wrap:wrap;gap:8px}
+    .sk{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);border:1px solid rgba(255,255,255,.08);padding:7px 16px;transition:all .3s;cursor:default}
+    .sk:hover{border-color:var(--accent);color:var(--accent)}
+
+    /* SERVICES */
+    #services{padding:130px 80px;background:var(--bg2);position:relative}
+    .services-grid{margin-top:72px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}
+    .sc{background:var(--bg2);padding:48px 32px;position:relative;overflow:hidden;transition:background .4s}
+    .sc:hover{background:#0c0c1c}
+    .sc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+    .sc:hover::after{transform:scaleX(1)}
+    .sc-num{font-family:'Bebas Neue',sans-serif;font-size:80px;color:rgba(18,70,255,.05);line-height:1;position:absolute;top:8px;right:14px}
+    .sc-icon{font-size:28px;margin-bottom:24px}.sc-title{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:1px;color:var(--white);margin-bottom:14px}
+    .sc-desc{font-size:13px;line-height:1.85;color:var(--muted)}
+
+    /* WORKS */
+    #works{padding:130px 80px}
+    .works-block{margin-top:72px;display:flex;flex-direction:column;gap:64px}
+    .media-lbl{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+    .sp-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .sp-row iframe{display:block;width:100%}
+    .works-links{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
+    .sessions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .ses-card{border:1px solid var(--border);overflow:hidden;transition:border-color .3s,transform .35s}
+    .ses-card:hover{border-color:rgba(18,70,255,.5);transform:translateY(-4px)}
+    .ses-vid{position:relative;padding-bottom:56.25%;overflow:hidden}
+    .ses-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+    .ses-info{padding:20px 24px;background:#0a0a14}
+    .ses-role{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+    .ses-ttl{font-size:14px;font-weight:600;color:var(--white);line-height:1.4}
+    .reel-wrap{max-width:800px}
+    .vframe{position:relative;padding-bottom:56.25%;overflow:hidden;border:1px solid var(--border)}
+    .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+
+    /* GALLERY */
+    #gallery{padding:130px 0;background:var(--bg2);position:relative;overflow:hidden}
+    .gallery-hdr{padding:0 80px;margin-bottom:64px}
+    .car-outer{position:relative;overflow:hidden}
+    .car-track{display:flex;gap:24px;transition:transform .6s cubic-bezier(.22,1,.36,1);will-change:transform}
+    .car-slide{flex:0 0 calc(33.333% - 16px)}
+    .car-slide:first-child{margin-left:80px}.car-slide:last-child{margin-right:80px}
+    .slide-box{overflow:hidden;border:1px solid var(--border);transition:border-color .3s}
+    .slide-box:hover{border-color:rgba(18,70,255,.45)}
+    .slide-photo{aspect-ratio:4/3;overflow:hidden;background:#0a0a18}
+    .slide-photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+    .slide-box:hover .slide-photo img{transform:scale(1.05)}
+    .slide-vid{position:relative;padding-bottom:75%;overflow:hidden}
+    .slide-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .slide-cap{padding:10px 18px;background:#0c0c16}
+    .slide-cap-tag{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+    .car-controls{display:flex;justify-content:center;align-items:center;gap:24px;margin-top:48px;padding:0 80px}
+    .car-btn{width:48px;height:48px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;transition:all .3s}
+    .car-btn:hover{border-color:var(--accent);color:var(--accent);box-shadow:0 0 20px var(--accent-glow)}
+    .car-dots{display:flex;gap:8px;align-items:center}
+    .dot{width:6px;height:6px;border-radius:50%;background:var(--muted);cursor:pointer;border:none;transition:all .3s}
+    .dot.on{background:var(--accent);width:24px;border-radius:3px;box-shadow:0 0 8px var(--accent-glow)}
+
+    /* EXPERIENCE */
+    #experience{padding:130px 80px;background:var(--bg2);position:relative}
+    .exp-grid{margin-top:72px;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border)}
+    .ei{background:var(--bg2);padding:40px;position:relative;overflow:hidden;transition:background .4s}
+    .ei:hover{background:#0d0d1e}
+    .ei::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+    .ei:hover::before{transform:scaleY(1)}
+    .ei-period{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+    .ei-role{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;color:var(--white);margin-bottom:6px}
+    .ei-place{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:14px}
+    .ei-desc{font-size:13px;line-height:1.85;color:var(--muted)}
+    .edu-bar{margin-top:2px;background:var(--bg2);padding:36px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;border-top:2px solid var(--border)}
+    .edu-t{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;color:var(--white)}
+    .edu-s{font-size:13px;color:var(--muted);margin-top:4px}
+
+    /* CONTACT */
+    #contact{padding:140px 80px;position:relative;overflow:hidden;background:linear-gradient(160deg,#07071e 0%,#05050a 100%)}
+    .contact-glow{position:absolute;width:700px;height:700px;background:radial-gradient(circle,rgba(18,70,255,.07) 0%,transparent 70%);left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+    .contact-inner{position:relative;z-index:2;text-align:center;max-width:700px;margin:0 auto}
+    .contact-email{font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,4vw,52px);letter-spacing:2px;color:var(--white);text-decoration:none;display:block;margin:36px 0 56px;transition:color .3s,text-shadow .3s}
+    .contact-email:hover{color:var(--accent);text-shadow:0 0 40px var(--accent-glow)}
+    .soc-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+    .soc-link{color:var(--muted);text-decoration:none;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:12px 24px;border:1px solid rgba(255,255,255,.09);transition:all .3s}
+    .soc-link:hover{color:var(--accent);border-color:var(--accent);box-shadow:0 0 20px var(--accent-glow)}
+
+    /* FOOTER */
+    footer{padding:28px 80px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+    .footer-logo{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:4px;color:var(--muted)}
+    .footer-copy{font-size:11px;color:rgba(90,92,120,.45);letter-spacing:1px}
+
+    /* RESPONSIVE */
+    @media(max-width:1100px){
+      .services-grid{grid-template-columns:1fr 1fr}
+      .sessions-grid{grid-template-columns:1fr 1fr}
+      .sp-row{grid-template-columns:1fr}
+      .exp-grid{grid-template-columns:1fr}
+      .car-slide{flex:0 0 calc(50% - 12px)}
+    }
+    @media(max-width:768px){
+      nav,nav.small{padding:15px 24px}.nav-links{display:none}
+      #hero{padding:110px 24px 140px}.hero-portrait{display:none}.hero-wave{display:none}
+      #about,#services,#works,#experience,#contact{padding:80px 24px}
+      .services-grid{grid-template-columns:1fr}.sessions-grid{grid-template-columns:1fr}
+      .sp-row{grid-template-columns:1fr}
+      .car-slide{flex:0 0 calc(88% - 12px)}.car-slide:first-child{margin-left:24px}.car-slide:last-child{margin-right:24px}
+      .gallery-hdr,.car-controls{padding:0 24px}
+      footer{padding:24px;flex-direction:column;gap:10px;text-align:center}
+      .edu-bar{flex-direction:column}
+      .stats-row{grid-template-columns:1fr 1fr;gap:24px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo">HERNÁN <em>HAMUI</em></a>
+  <ul class="nav-links">
+    <li><a href="#about">Sobre mí</a></li>
+    <li><a href="#services">Servicios</a></li>
+    <li><a href="#works">Trabajos</a></li>
+    <li><a href="#gallery">Galería</a></li>
+    <li><a href="#contact" class="nav-cta">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-portrait" aria-hidden="true">
+    <img src="portrait-bnw.jpeg" alt="">
+    <div class="hero-portrait-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Buenos Aires · Argentina</div>
+    <h1 class="hero-name">HERNÁN<span class="name-outline">HAMUI</span></h1>
+    <p class="hero-sub"><strong>Productor Musical</strong> &amp; Ingeniero de<br>Grabación, Mezcla y Mastering.</p>
+    <div class="hero-ctas">
+      <a href="#works" class="btn-primary">Ver mis trabajos</a>
+      <a href="#contact" class="btn-ghost">Trabajemos juntos</a>
+    </div>
+  </div>
+  <div class="hero-wave" aria-hidden="true">
+    <div class="wb" style="height:12px"></div><div class="wb" style="height:30px"></div><div class="wb" style="height:52px"></div>
+    <div class="wb" style="height:38px"></div><div class="wb" style="height:72px"></div><div class="wb" style="height:50px"></div>
+    <div class="wb" style="height:90px"></div><div class="wb" style="height:62px"></div><div class="wb" style="height:104px"></div>
+    <div class="wb" style="height:74px"></div><div class="wb" style="height:90px"></div><div class="wb" style="height:58px"></div>
+    <div class="wb" style="height:70px"></div><div class="wb" style="height:42px"></div><div class="wb" style="height:52px"></div>
+    <div class="wb" style="height:30px"></div><div class="wb" style="height:16px"></div>
+  </div>
+</section>
+
+<!-- ABOUT — portrait removed, full blurred bg -->
+<section id="about">
+  <div class="about-photo-bg" aria-hidden="true"></div>
+  <div class="about-content">
+    <div class="stag reveal">Sobre mí</div>
+    <h2 class="stitle reveal d1">SONIDO<br>CON IDENTIDAD</h2>
+    <p class="about-bio reveal d2">
+      Soy <strong>productor musical e ingeniero de grabación</strong> formado en la Escuela de Música Contemporánea (Berklee Global Partner). Trabajo proyectos de principio a fin, desde la idea hasta el master final.<br><br>
+      Mi enfoque combina <strong>criterio estético y base técnica sólida</strong>: grabación, edición, mezcla y mastering con identidad. Manejo Pro Tools y Ableton Live, siempre alineado a la visión del artista.
+    </p>
+    <div class="stats-row reveal d2">
+      <div class="stat"><div class="stat-n">5+</div><div class="stat-l">Años en el rubro</div></div>
+      <div class="stat"><div class="stat-n">3</div><div class="stat-l">Estudios profesionales</div></div>
+      <div class="stat"><div class="stat-n">∞</div><div class="stat-l">Proyectos con alma</div></div>
+    </div>
+    <div class="skills-wrap reveal d3">
+      <span class="sk">Pro Tools</span><span class="sk">Ableton Live</span>
+      <span class="sk">Mezcla</span><span class="sk">Mastering</span><span class="sk">Grabación</span>
+      <span class="sk">Sound Design</span><span class="sk">Música para imagen</span>
+      <span class="sk">Hardware analógico</span><span class="sk">Armonía avanzada</span><span class="sk">Routing / Patchbay</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="sec-line"></div>
+  <div style="text-align:center">
+    <div class="stag ctr reveal">Lo que hago</div>
+    <h2 class="stitle reveal d1">SERVICIOS</h2>
+  </div>
+  <div class="services-grid">
+    <div class="sc reveal d1"><div class="sc-num">01</div><div class="sc-icon">🎛️</div><div class="sc-title">PRODUCCIÓN</div><p class="sc-desc">Desarrollo creativo de principio a fin. Arreglos, composición, dirección sonora y construcción de la identidad del artista.</p></div>
+    <div class="sc reveal d2"><div class="sc-num">02</div><div class="sc-icon">🎙️</div><div class="sc-title">GRABACIÓN</div><p class="sc-desc">Sesiones profesionales. Posicionamiento de micrófonos, ruteo de señal, configuración en DAW y asistencia técnica.</p></div>
+    <div class="sc reveal d3"><div class="sc-num">03</div><div class="sc-icon">🎚️</div><div class="sc-title">MEZCLA</div><p class="sc-desc">Balance, dinámica, espacio y color sonoro al servicio de la canción y la visión del artista.</p></div>
+    <div class="sc reveal d4"><div class="sc-num">04</div><div class="sc-icon">💿</div><div class="sc-title">MASTERING</div><p class="sc-desc">Audio listo para distribución digital. Cohesión, nivel y calidad para sonar en cualquier plataforma.</p></div>
+  </div>
+</section>
+
+<!-- WORKS: 1.Spotify · 2.En el estudio · 3.Reel -->
+<section id="works">
+  <div class="stag reveal">Portfolio</div>
+  <h2 class="stitle reveal d1">MIS TRABAJOS</h2>
+  <div class="works-block">
+
+    <!-- 1. SPOTIFY -->
+    <div class="reveal">
+      <div class="media-lbl">— Producciones en Spotify</div>
+      <div class="sp-row">
+        <iframe src="https://open.spotify.com/embed/track/4dQv9umNuU86oAon8jNT8E?utm_source=oembed"
+          width="100%" height="152" frameborder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"></iframe>
+        <iframe src="https://open.spotify.com/embed/track/614RPNwfOeoFASXjZRF1ug?utm_source=oembed"
+          width="100%" height="152" frameborder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"></iframe>
+      </div>
+      <div class="works-links">
+        <a href="https://soundbetter.com/profiles/578166-herno-hamui" target="_blank" rel="noopener" class="btn-ghost btn-sm">SoundBetter →</a>
+      </div>
+    </div>
+
+    <!-- 2. EN EL ESTUDIO -->
+    <div class="reveal d1">
+      <div class="media-lbl">— En el estudio</div>
+      <div class="sessions-grid">
+        <div class="ses-card">
+          <div class="ses-vid">
+            <iframe src="https://www.youtube.com/embed/pXttDb68OWw"
+              title="Reversiones acústicas — Cruzando el Charco"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="ses-info">
+            <div class="ses-role">Asistente técnico de grabación</div>
+            <div class="ses-ttl">Reversiones acústicas — Cruzando el Charco</div>
+          </div>
+        </div>
+        <div class="ses-card">
+          <div class="ses-vid">
+            <iframe src="https://www.youtube.com/embed/jvFACJnSWNI"
+              title="Mi Locura — Bálsamo"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="ses-info">
+            <div class="ses-role">Asistente técnico — Grabación de baterías</div>
+            <div class="ses-ttl">Mi Locura — Bálsamo (Emanuel Ortega)</div>
+          </div>
+        </div>
+        <div class="ses-card">
+          <div class="ses-vid">
+            <iframe src="https://www.youtube.com/embed/IOQ3GN5hTbI"
+              title="Sandro el Gran Show"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="ses-info">
+            <div class="ses-role">Asistente técnico — Grabación de voces</div>
+            <div class="ses-ttl">Sandro el Gran Show</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. REEL -->
+    <div class="reveal d2">
+      <div class="media-lbl">— Reel de producción</div>
+      <div class="reel-wrap">
+        <div class="vframe">
+          <iframe src="https://www.youtube.com/embed/I1olCvubNt8"
+            title="Hernán Hamui — Reel de Producción"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="sec-line"></div>
+  <div class="gallery-hdr">
+    <div class="stag reveal">Fotos &amp; Videos</div>
+    <h2 class="stitle reveal d1">GALERÍA</h2>
+  </div>
+  <div class="car-outer">
+    <div class="car-track" id="carTrack">
+
+      <!-- PHOTOS — 8 unique images -->
+      <div class="car-slide"><div class="slide-box"><div class="slide-photo"><img src="studio-control-room.jpeg" alt="Sala de control" loading="lazy"></div><div class="slide-cap"><div class="slide-cap-tag">Grabación</div></div></div></div>
+
+      <div class="car-slide"><div class="slide-box"><div class="slide-photo"><img src="portrait-console.jpeg" alt="Hernán en consola" loading="lazy"></div><div class="slide-cap"><div class="slide-cap-tag">Ingeniería</div></div></div></div>
+
+      <div class="car-slide"><div class="slide-box"><div class="slide-photo"><img src="studio-guitar.jpeg" alt="Hernán tocando guitarra" loading="lazy"></div><div class="slide-cap"><div class="slide-cap-tag">Producción</div></div></div></div>
+
+      <div class="car-slide"><div class="slide-box"><div class="slide-photo"><img src="studio-console-1.jpeg" alt="Sesión de mezcla" loading="lazy"></div><div class="slide-cap"><div class="slide-cap-tag">Ingeniería</div></div></div></div>
+
+      <div class="car-slide"><div class="slide-box"><div class="slide-photo"><img src="studio-drums-setup.jpeg" alt="Batería microfoneada" loading="lazy"></div><div class="slide-cap"><div class="slide-cap-tag">Grabación</div></div></div></div>
+
+      <div class="car-slide"><div class="slide-box"><div class="slide-photo"><img src="studio-drums-istanbul.jpeg" alt="Platillos Istanbul" loading="lazy"></div><div class="slide-cap"><div class="slide-cap-tag">Grabación</div></div></div></div>
+
+      <div class="car-slide"><div class="slide-box"><div class="slide-photo"><img src="studio-fender-amp.jpeg" alt="Amplificador Fender 75" loading="lazy"></div><div class="slide-cap"><div class="slide-cap-tag">Grabación</div></div></div></div>
+
+      <div class="car-slide"><div class="slide-box"><div class="slide-photo"><img src="studio-singer.jpeg" alt="Cantante en cabina" loading="lazy"></div><div class="slide-cap"><div class="slide-cap-tag">Grabación</div></div></div></div>
+
+      <!-- VIDEOS — 10 unique clips -->
+      <div class="car-slide"><div class="slide-box"><div class="slide-vid"><video controls muted playsinline preload="none" poster="studio-drums-setup.jpeg"><source src="video-bateria.mp4" type="video/mp4"></video></div><div class="slide-cap"><div class="slide-cap-tag">Producción</div></div></div></div>
+
+      <div class="car-slide"><div class="slide-box"><div class="slide-vid"><video controls muted playsinline preload="none" poster="studio-guitar.jpeg"><source src="video-guitarra.mp4" type="video/mp4"></video></div><div class="slide-cap"><div class="slide-cap-tag">Producción</div></div></div></div>
+
+      <div class="car-slide"><div class="slide-box"><div class="slide-vid"><video controls muted playsinline preload="none" poster="studio-console-1.jpeg"><source src="video-rhodes1.mp4" type="video/mp4"></video></div><div class="slide-cap"><div class="slide-cap-tag">Producción</div></div></div></div>
+
+      <div class="car-slide"><div class="slide-box"><div class="slide-vid"><video controls muted playsinline preload="none" poster="studio-singer.jpeg"><source src="video-voces.mp4" type="video/mp4"></video></div><div class="slide-cap"><div class="slide-cap-tag">Producción</div></div></div></div>
+
+      <div class="car-slide"><div class="slide-box"><div class="slide-vid"><video controls muted playsinline preload="none" poster="studio-control-room.jpeg"><source src="video-bts-1.mp4" type="video/mp4"></video></div><div class="slide-cap"><div class="slide-cap-tag">Behind the scenes</div></div></div></div>
+
+      <div class="car-slide"><div class="slide-box"><div class="slide-vid"><video controls muted playsinline preload="none" poster="portrait-console.jpeg"><source src="video-bts-2.mp4" type="video/mp4"></video></div><div class="slide-cap"><div class="slide-cap-tag">Behind the scenes</div></div></div></div>
+
+      <div class="car-slide"><div class="slide-box"><div class="slide-vid"><video controls muted playsinline preload="none" poster="studio-drums-istanbul.jpeg"><source src="video-bts-3.mp4" type="video/mp4"></video></div><div class="slide-cap"><div class="slide-cap-tag">Behind the scenes</div></div></div></div>
+
+      <div class="car-slide"><div class="slide-box"><div class="slide-vid"><video controls muted playsinline preload="none" poster="studio-session.jpeg"><source src="video-bts-4.mp4" type="video/mp4"></video></div><div class="slide-cap"><div class="slide-cap-tag">Behind the scenes</div></div></div></div>
+
+      <div class="car-slide"><div class="slide-box"><div class="slide-vid"><video controls muted playsinline preload="none" poster="studio-fender-amp.jpeg"><source src="video-bts-5.mp4" type="video/mp4"></video></div><div class="slide-cap"><div class="slide-cap-tag">Behind the scenes</div></div></div></div>
+
+      <div class="car-slide" style="margin-right:80px"><div class="slide-box"><div class="slide-vid"><video controls muted playsinline preload="none" poster="studio-guitar.jpeg"><source src="video-bts-6.mp4" type="video/mp4"></video></div><div class="slide-cap"><div class="slide-cap-tag">Behind the scenes</div></div></div></div>
+
+    </div>
+  </div>
+  <div class="car-controls">
+    <button class="car-btn" id="prevBtn" aria-label="Anterior">&#8592;</button>
+    <div class="car-dots" id="carDots"></div>
+    <button class="car-btn" id="nextBtn" aria-label="Siguiente">&#8594;</button>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-line"></div>
+  <div class="stag reveal">Trayectoria</div>
+  <h2 class="stitle reveal d1">EXPERIENCIA</h2>
+  <div class="exp-grid">
+    <div class="ei reveal d1"><div class="ei-period">2025 — Presente</div><div class="ei-role">ASISTENTE TÉCNICO</div><div class="ei-place">Estudio 0618</div><p class="ei-desc">Soporte técnico en sesiones, preparación de salas y asistencia directa a ingenieros y artistas.</p></div>
+    <div class="ei reveal d2"><div class="ei-period">2025 — Presente</div><div class="ei-role">ASISTENTE TÉCNICO</div><div class="ei-place">Woman Studio</div><p class="ei-desc">Soporte técnico en sesiones de grabación, organización de cableado, preparación de salas y asistencia directa a ingenieros y artistas.</p></div>
+    <div class="ei reveal d1"><div class="ei-period">2021 — Presente</div><div class="ei-role">PRODUCTOR MUSICAL</div><div class="ei-place">Freelance</div><p class="ei-desc">Producción musical para distintos artistas: desarrollo creativo, grabación, edición, mezcla y mastering.</p></div>
+    <div class="ei reveal d2"><div class="ei-period">2024 — 2025</div><div class="ei-role">ASISTENTE TÉCNICO</div><div class="ei-place">Studio Lemos</div><p class="ei-desc">Preparación técnica de sesiones, microfoneado, ruteo de señal, armado de sesiones en DAW y asistencia durante grabaciones.</p></div>
+  </div>
+  <div class="edu-bar reveal">
+    <div>
+      <div class="stag" style="margin-bottom:8px">Formación</div>
+      <div class="edu-t">PRODUCTOR MUSICAL</div>
+      <div class="edu-s">Escuela de Música Contemporánea — Berklee Global Partner &nbsp;·&nbsp; 2021–2025</div>
+    </div>
+    <div style="text-align:right">
+      <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted)">Idiomas</div>
+      <div style="font-size:13px;color:var(--white);font-weight:600;margin-top:6px">Español nativo &nbsp;·&nbsp; Inglés fluido</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-glow"></div>
+  <div class="contact-inner">
+    <div class="stag ctr reveal">Trabajemos juntos</div>
+    <h2 class="stitle reveal d1">¿TENÉS UN<br>PROYECTO?</h2>
+    <p class="reveal d2" style="color:var(--muted);font-size:15px;line-height:1.9;margin-top:24px">
+      Producción, grabación, mezcla o mastering.<br>Contame tu idea y lo hacemos realidad.
+    </p>
+    <a href="mailto:hamuihernan@gmail.com" class="contact-email reveal d2">hamuihernan@gmail.com</a>
+    <div class="soc-links reveal d3">
+      <a href="https://www.linkedin.com/in/hern%C3%A1n-hamui-15948b230" target="_blank" rel="noopener" class="soc-link">LinkedIn</a>
+      <a href="https://soundbetter.com/profiles/578166-herno-hamui" target="_blank" rel="noopener" class="soc-link">SoundBetter</a>
+      <a href="https://www.instagram.com/hernohamui/" target="_blank" rel="noopener" class="soc-link">Instagram</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">HERNÁN HAMUI</div>
+  <div class="footer-copy">Productor Musical &amp; Ingeniero · Buenos Aires, Argentina</div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => obs.observe(el));
+
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => nav.classList.toggle('small', scrollY > 60), {passive:true});
+
+  const track  = document.getElementById('carTrack');
+  const dotsEl = document.getElementById('carDots');
+  const slides = Array.from(track.children);
+  let cur = 0;
+
+  function vc() { return window.innerWidth < 768 ? 1 : window.innerWidth < 1100 ? 2 : 3; }
+  function sw() { const g = parseInt(getComputedStyle(track).gap)||24; return (slides[0]?.offsetWidth||0)+g; }
+
+  function buildDots() {
+    dotsEl.innerHTML = '';
+    const n = Math.ceil(slides.length / vc());
+    for (let i = 0; i < n; i++) {
+      const d = document.createElement('button');
+      d.className = 'dot'+(i===0?' on':'');
+      d.setAttribute('aria-label','Página '+(i+1));
+      d.onclick = () => goTo(i * vc());
+      dotsEl.appendChild(d);
+    }
+  }
+
+  function goTo(idx) {
+    cur = Math.max(0, Math.min(idx, slides.length - vc()));
+    track.style.transform = `translateX(-${cur * sw()}px)`;
+    dotsEl.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('on', i===Math.floor(cur/vc())));
+  }
+
+  document.getElementById('prevBtn').onclick = () => goTo(cur - vc());
+  document.getElementById('nextBtn').onclick = () => goTo(cur + vc());
+
+  let tx = 0;
+  track.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+  track.addEventListener('touchend',   e => {
+    const dx = tx - e.changedTouches[0].clientX;
+    if (Math.abs(dx) > 40) goTo(dx > 0 ? cur+1 : cur-1);
+  });
+
+  buildDots();
+  let rt;
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { buildDots(); goTo(0); }, 120); });
+</script>
+</body>
+</html>
